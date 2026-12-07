@@ -1,0 +1,26 @@
+name: Process YAML Request
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  process-request:
+    if: contains(github.event.issue.labels.*.name, 'yaml-request')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Process request
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          echo "Processing YAML request"
+          echo "$ISSUE_BODY"

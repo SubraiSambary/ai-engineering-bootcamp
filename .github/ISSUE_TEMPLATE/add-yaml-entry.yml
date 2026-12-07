@@ -1,0 +1,42 @@
+name: Add YAML Configuration
+description: Request a new YAML configuration entry
+title: "[YAML Request]: "
+labels: ["yaml-request"]
+
+body:
+  - type: input
+    id: application
+    attributes:
+      label: Application Name
+      placeholder: Enter application name
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Development
+        - Testing
+        - Production
+    validations:
+      required: true
+
+  - type: input
+    id: support_team
+    attributes:
+      label: Support Team
+      placeholder: Enter support team
+    validations:
+      required: true
+
+  - type: dropdown
+    id: monitoring
+    attributes:
+      label: Enable Monitoring
+      options:
+        - Enabled
+        - Disabled
+    validations:
+      required: true

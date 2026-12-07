@@ -1,0 +1,48 @@
+name: Add YAML Entry
+
+on:
+  workflow_dispatch:
+    inputs:
+      application:
+        description: 'Application Name'
+        required: true
+        type: string
+
+      environment:
+        description: 'Environment'
+        required: true
+        type: choice
+        options:
+          - Development
+          - Testing
+          - Production
+
+      support_team:
+        description: 'Support Team'
+        required: true
+        type: string
+
+      monitoring:
+        description: 'Enable Monitoring'
+        required: true
+        type: choice
+        options:
+          - Enabled
+          - Disabled
+
+jobs:
+  process-request:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display submitted values
+        env:
+          APPLICATION: ${{ inputs.application }}
+          ENVIRONMENT: ${{ inputs.environment }}
+          SUPPORT_TEAM: ${{ inputs.support_team }}
+          MONITORING: ${{ inputs.monitoring }}
+        run: |
+          echo "Application: $APPLICATION"
+          echo "Environment: $ENVIRONMENT"
+          echo "Support Team: $SUPPORT_TEAM"
+          echo "Monitoring: $MONITORING"

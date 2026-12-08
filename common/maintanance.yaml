@@ -1,0 +1,21 @@
+cops:
+  maintenance:
+    scheduled:
+      - from: 06.12.2026 08:00 CET
+        to: 06.12.2026 10:00 CET
+        reason: CRQ000031188835 SAP RMCA Kernel Patch Maintenance
+        scopes: no-backend
+        stages: all
+        maturities: all
+        stacks:
+        server-groups: CABLE_SAP
+        jobs:
+      - from: 06.12.2026 01:00 CET
+        to: 06.12.2026 07:00 CET
+        reason: CRQ000031188474 CAMA KCML00A system AS400 Maintenance   
+        scopes: no-frontend-sanity-only
+        stages: all
+        maturities: all
+        stacks: um
+        server-groups:
+        jobs:
